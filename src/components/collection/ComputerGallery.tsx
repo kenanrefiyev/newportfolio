@@ -67,13 +67,24 @@ export function ComputerGallery() {
   );
 
   /** Intro progress → camera, and the DOM layers that cross-fade with it. */
-  const applyIntro = useCallback((v: number) => {
-    sceneRef.current?.setIntro(v);
+  const setIntroCss = useCallback((v: number) => {
     const el = sectionRef.current;
     if (!el) return;
     el.style.setProperty("--intro", v.toFixed(3));
     el.classList.toggle("is-intro", v < 0.6);
   }, []);
+
+  const applyIntro = useCallback(
+    (v: number) => {
+      sceneRef.current?.setIntro(v);
+      setIntroCss(v);
+    },
+    [setIntroCss],
+  );
+
+  /** Swipe mode: the camera move plays on its own, so the labels follow the scene, not the scroll. */
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
 
   /** Last index asked for, so repeated key presses / clicks step from where the shelf is going, not where it is. */
   const pending = useRef({ index: 0, t: 0 });
@@ -115,22 +126,27 @@ export function ComputerGallery() {
       reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       onSelect: (i) => galleryStore.set({ selected: i }),
       onScreenHover: setHoverScreen,
+      onIntro: (v) => {
+        if (modeRef.current === 'swipe') setIntroCss(v);
+      },
     });
     scene.jump(galleryStore.get().selected);
-    sceneRef.current = scene;
-    const ro = new ResizeObserver(() => scene.resize());
+    sceneRef.current = scene;    const ro = new ResizeObserver(() => scene.resize());
     ro.observe(canvasRef.current);
     return () => {
       ro.disconnect();
       scene.dispose();
       sceneRef.current = null;
     };
-  }, [webgl]);
+  }, [webgl, setIntroCss]);
 
   useEffect(() => {
     sceneRef.current?.setMode(mode);
-    if (mode === "swipe") applyIntro(1);
-  }, [mode, webgl, applyIntro]);
+    if (mode !== 'swipe') return;
+    // with WebGL the scene reports its eased intro (onIntro); without it there is no camera move
+    if (sceneRef.current) sceneRef.current.setIntro(1);
+    else if (webgl === false) setIntroCss(1);
+  }, [mode, webgl, setIntroCss]);
 
   // Pause rendering while the collection is off-screen or covered by the overlay.
   useEffect(() => {

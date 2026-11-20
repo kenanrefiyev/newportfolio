@@ -26,6 +26,8 @@ export interface SceneOptions {
   reducedMotion: boolean;
   onSelect: (index: number) => void;
   onScreenHover: (hovering: boolean) => void;
+  /** Called whenever the eased intro progress changes, so DOM layers can follow the camera. */
+  onIntro?: (intro: number) => void;
 }
 
 export interface ScreenRect {
@@ -108,7 +110,9 @@ export class ComputerScene {
     this.key = new THREE.DirectionalLight(0xffffff, 1.4);
     this.key.position.set(-5, 14, 9);
     this.key.castShadow = true;
-    this.key.shadow.mapSize.set(2048, 2048);
+    // phones: a smaller shadow map keeps GPU memory low enough that the context is not dropped
+    const shadowSize = opts.mode === 'swipe' ? 1024 : 2048;
+    this.key.shadow.mapSize.set(shadowSize, shadowSize);
     this.key.shadow.radius = 7;
     this.key.shadow.bias = -0.0004;
     this.key.shadow.normalBias = 0.02;
@@ -137,12 +141,22 @@ export class ComputerScene {
     if (this.mode === 'swipe' || opts.reducedMotion) this.intro = this.introTarget = opts.reducedMotion ? 1 : 0;
     if (this.mode === 'swipe' && !opts.reducedMotion) window.setTimeout(() => this.setIntro(1), 350);
 
+    // mobile browsers drop the GL context when the tab is backgrounded or memory is tight;
+    // three.js rebuilds its state on restore, we only need to draw again
+    opts.canvas.addEventListener('webglcontextrestored', this.onContextRestored);
+
     this.resize();
     this.layout();
     this.loadTextures();
+    this.opts.onIntro?.(this.intro);
     this.last = performance.now();
     this.raf = requestAnimationFrame(this.tick);
   }
+
+  private onContextRestored = () => {
+    this.resize();
+    this.render();
+  };
 
   /* ---------------------------------------------------------------- public API */
 
@@ -209,6 +223,9 @@ export class ComputerScene {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     this.renderer.setSize(this.width, this.height, false);
     this.fitCamera();
+    // setSize clears the drawing buffer: draw now, or the canvas flashes empty for a frame
+    this.layout();
+    this.render();
     this.dirty = true;
   }
 
@@ -263,6 +280,7 @@ export class ComputerScene {
   dispose() {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
+    this.opts.canvas.removeEventListener('webglcontextrestored', this.onContextRestored);
     this.items.forEach((it) => {
       it.texture?.dispose();
       it.scrollTexture?.dispose();
@@ -277,7 +295,9 @@ export class ComputerScene {
 
   private tick = (now: number) => {
     if (this.disposed) return;
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    // the rAF timestamp is the frame start, which can be earlier than the performance.now() stored
+    // in the constructor / setActive; a negative dt would push the easing away from its target
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
     this.last = now;
 
     const diff = this.target - this.p;
@@ -300,6 +320,7 @@ export class ComputerScene {
       this.intro = this.introTarget;
       this.dirty = true;
     }
+    if (idiff !== 0) this.opts.onIntro?.(this.intro);
 
     this.updateLook(dt);
 

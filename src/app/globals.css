@@ -485,10 +485,10 @@ a {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
 }
+/* swipe mode: head and labels fade in as the opening camera move settles (--intro is driven by the scene) */
 .collection[data-mode='swipe'] .collection__head,
 .collection[data-mode='swipe'] .collection__foot {
-  opacity: 1;
-  visibility: visible;
+  opacity: calc((var(--intro) - 0.55) * 2.5);
 }
 
 .collection__head,
@@ -648,6 +648,13 @@ a {
   height: var(--full-screen-height);
   min-height: 640px;
   max-height: 1100px;
+}
+/* the small viewport height does not change when the mobile URL bar slides, so the canvas
+   is not resized (and the camera re-fitted) on every scroll direction change */
+@supports (height: 100svh) {
+  .collection[data-mode='swipe'] .collection__stage {
+    height: 100svh;
+  }
 }
 .collection[data-mode='swipe'] .collection__objects {
   cursor: default;
@@ -1025,7 +1032,10 @@ a {
     font-size: 15px;
   }
   .site-header__nav {
-    gap: 14px;
+    gap: 12px;
+  }
+  .nav-link {
+    letter-spacing: 0.05em;
   }
   .about__letter p:first-child {
     font-size: 22px;
