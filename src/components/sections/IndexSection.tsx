@@ -43,7 +43,10 @@ export function IndexSection() {
                   <span className="ledger__title" lang={p.lang}>
                     {p.title}
                   </span>
-                  <span className="ledger__kind">{p.category}</span>
+                  <span className="ledger__kind">
+                    {p.category}
+                    {p.forSale && <span className="sale-tag ledger__sale">For sale · {p.forSale.price}</span>}
+                  </span>
                   <span className="ledger__year tnum">{p.year}</span>
                 </button>
               </li>

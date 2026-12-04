@@ -10,7 +10,6 @@ const SITES = [
   ['rum-rentacar', 'https://rumrentacar.az/'],
   ['taxwise', 'https://www.taxwisesolution.az/'],
   ['vintage', 'https://vintage.az/'],
-  ['direct', 'https://direct-iota-self.vercel.app/'],
   ['yuva', 'https://emlak-sigma-eight.vercel.app/az'],
   ['chaidash', 'https://chaidash.vercel.app/'],
   ['xaxaxa', 'https://xaxaxa-info.vercel.app/'],

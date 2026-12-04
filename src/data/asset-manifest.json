@@ -11,18 +11,6 @@
     },
     "mobile": true
   },
-  "direct": {
-    "screen": true,
-    "fullPage": {
-      "width": 1200,
-      "height": 7200
-    },
-    "scrollTex": {
-      "width": 1024,
-      "height": 6144
-    },
-    "mobile": true
-  },
   "finline": {
     "screen": true,
     "fullPage": {
@@ -39,11 +27,11 @@
     "screen": true,
     "fullPage": {
       "width": 1200,
-      "height": 3146
+      "height": 7200
     },
     "scrollTex": {
       "width": 1024,
-      "height": 2684
+      "height": 6144
     },
     "mobile": true
   },

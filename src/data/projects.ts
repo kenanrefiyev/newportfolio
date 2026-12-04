@@ -40,12 +40,12 @@ const input: Input[] = [
     id: 'galaxy-technology',
     title: 'Galaxy Technology',
     url: 'https://galaxytechnology.az/',
-    category: 'IT company',
+    category: 'Web & technology agency',
     year: '2026',
     lang: 'az',
     description:
-      'Website for a Baku IT company that builds websites, CRM and ERP systems, AI tools, cybersecurity services and social-media bots. Three languages (Azerbaijani, English, Russian), a blog and an admin panel backed by its own API.',
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Express', 'SQLite'],
+      'Website for a Baku web and technology agency that builds websites, e-commerce, CRM/ERP and custom software, brand identity and digital marketing: services from strategy to code, selected projects and the principles behind the work, in Azerbaijani, Russian and English.',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Lenis'],
     featured: true,
   },
   {
@@ -83,19 +83,7 @@ const input: Input[] = [
       'Marketplace for vintage and second-hand clothing in Baku, in Azerbaijani, English and Russian: shops, categories, brands and new arrivals, with accounts for stores and for customers.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Prisma', 'PostgreSQL'],
     featured: true,
-  },
-  {
-    id: 'direct',
-    title: 'DIRECT',
-    url: 'https://direct-iota-self.vercel.app/',
-    category: 'Brand & design agency',
-    year: '2026',
-    lang: 'tr',
-    description:
-      'Turkish-language website for a B2B brand and design agency covering strategy, design, development and marketing, with scroll-driven motion throughout.',
-    technologies: ['React', 'Vite', 'Tailwind CSS', 'GSAP', 'Lenis'],
-    featured: false,
-    notes: 'Reconstruction of an existing agency site (wearedirect.co). Owner chose (2026-11-10) to present it as is.',
+    forSale: { price: '500 AZN' },
   },
   {
     id: 'yuva',

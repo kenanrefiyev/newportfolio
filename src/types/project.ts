@@ -28,6 +28,8 @@ export interface PortfolioProject {
   /** Language of the TITLE, so capitals come out right: 'tr'/'az' give İ, English brand names need 'en'. */
   lang: string;
   images: ProjectImages;
+  /** Set when the site is for sale; shown on the label, the overlay and the index. */
+  forSale?: { price: string };
   /** Internal notes for the owner; never rendered. */
   notes?: string;
 }

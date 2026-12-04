@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "galaxy-technology",
+    "url": "https://galaxytechnology.az/",
+    "status": 200,
+    "finalUrl": "https://galaxytechnology.az/",
+    "headers": {
+      "server": "nginx/1.18.0 (Ubuntu)"
+    },
+    "meta": {
+      "title": "Galaxy Technology | Bakıda Veb Sayt, Proqram Təminatı və Brendinq",
+      "lang": "az",
+      "description": "Galaxy Technology Bakıda veb sayt və e-ticarət hazırlanması, CRM/ERP və proqram təminatı, brend kimliyi və rəqəmsal marketinq xidmətləri göstərən texnologiya agentliyidir.",
+      "generator": "",
+      "h1": [
+        "Önə çıxanbrendlər qururuq"
+      ],
+      "h2": [
+        "Strategiya",
+        "Dizayn",
+        "Proqramlaşdırma",
+        "Marketinq",
+        "Süni intellekt dövründə prinsiplərimiz",
+        "Layihələrimizin arxasında"
+      ],
+      "nav": [
+        "GalaxyTechnology",
+        "Ana Səhifə",
+        "Layihələr",
+        "Xidmətlər",
+        "Agentlik",
+        "Bizimlə Əlaqə",
+        "Ana Səhifə",
+        "Layihələr",
+        "Xidmətlər",
+        "Agentlik",
+        "Bizimlə Əlaqə"
+      ],
+      "next": true,
+      "nextApp": false,
+      "vite": false,
+      "meteor": false,
+      "react": true,
+      "tailwind": true,
+      "gsap": false,
+      "lenis": true,
+      "framer": false,
+      "fullHeight": 9952,
+      "scripts": [
+        "https://galaxytechnology.az/_next/static/boot-e0b03ecf493f.js",
+        "https://galaxytechnology.az/_next/static/chunks/2hwm_3m98wd38.js",
+        "https://galaxytechnology.az/_next/static/chunks/17ov319439dh_.js",
+        "https://galaxytechnology.az/_next/static/chunks/0-b_r349-uqcu.js",
+        "https://galaxytechnology.az/_next/static/chunks/33u78ech_d2fg.js",
+        "https://galaxytechnology.az/_next/static/chunks/turbopack-27u243h3tbor7.js",
+        "https://galaxytechnology.az/_next/static/chunks/0e1bxq4r-5gb_.js",
+        "https://galaxytechnology.az/_next/static/chunks/09qnu1j2-k1uv.js"
+      ]
+    },
+    "fullHeightAfter": 9952,
+    "mobileOverflow": false
+  }
+]

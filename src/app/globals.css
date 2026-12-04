@@ -812,6 +812,20 @@ a {
   font-size: var(--text-small);
   color: var(--ink-soft);
 }
+.sale-tag {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.ledger__sale {
+  margin-left: 0.6em;
+  white-space: nowrap;
+}
 .ledger.has-active .ledger__row:not(.is-active) {
   color: var(--ink-soft);
 }

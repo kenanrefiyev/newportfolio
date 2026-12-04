@@ -16,7 +16,7 @@ export const site = {
   name: 'Kənan Rəfiyev',
   role: 'Web developer',
   title: 'Kənan Rəfiyev — Selected web work',
-  description: 'Eleven websites designed and developed in 2026 by Kənan Rəfiyev, shown as a collection of computers.',
+  description: 'Ten websites designed and developed in 2026 by Kənan Rəfiyev, shown as a collection of computers.',
   contact: [
     { label: 'Email', href: 'mailto:kenanrefiyev0@gmail.com', display: 'kenanrefiyev0@gmail.com' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/k%C9%99nan-r%C9%99fiyev-54a044385/', display: 'Kənan Rəfiyev' },

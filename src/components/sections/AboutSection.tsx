@@ -28,10 +28,10 @@ export function AboutSection() {
         </div>
         <div className="about__letter">
           <p>
-            I design and build websites. The eleven computers above each run one of them, all made in 2026, most for
+            I design and build websites. The ten computers above each run one of them, all made in 2026, most for
             businesses in Azerbaijan and Türkiye: a car rental, two accounting firms, a jewellery shop, a tea house, a
-            student-housing platform, a vintage marketplace, a music-instrument marketplace, an IT company, a design
-            agency, and one experiment that is broken on purpose.
+            student-housing platform, a vintage marketplace, a music-instrument marketplace, a tech agency and
+            one experiment that is broken on purpose.
           </p>
           <p>
             I like starting from what a business already has. A printed menu becomes 152 searchable items; a fleet of
@@ -39,7 +39,7 @@ export function AboutSection() {
           </p>
           <p>
             Most of my work is TypeScript with React and Next.js. Around that I use Vite, Meteor, Tailwind CSS, GSAP,
-            Lenis and Framer Motion on the front end, and PostgreSQL with Prisma, MongoDB, SQLite and Express behind it.
+            Lenis and Framer Motion on the front end, and PostgreSQL with Prisma, MongoDB and Express behind it.
           </p>
           <p>
             This portfolio is built the same way: Next.js, Three.js for the computers, and real captures of every live

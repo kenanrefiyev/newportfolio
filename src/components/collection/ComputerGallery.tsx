@@ -337,7 +337,7 @@ export function ComputerGallery() {
               </span>
             ))}
           </h1>
-          <p className="intro__lede">Web developer. Eleven websites, designed and built in 2026.</p>
+          <p className="intro__lede">Web developer. Ten websites, designed and built in 2026.</p>
         </div>
 
         <div className="collection__head page-x">

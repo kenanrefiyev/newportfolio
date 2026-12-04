@@ -3,7 +3,7 @@ import { site } from '@/data/site';
 export function Footer() {
   return (
     <footer className="site-footer page-x">
-      <p className="site-footer__what">{site.name}, eleven websites</p>
+      <p className="site-footer__what">{site.name}, ten websites</p>
       <ul className="site-footer__links">
         <li>
           <a className="link" href="#work">

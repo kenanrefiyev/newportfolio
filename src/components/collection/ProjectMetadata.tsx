@@ -20,6 +20,14 @@ export function ProjectMetadata({ project }: { project: PortfolioProject }) {
           <dt>Built with</dt>
           <dd>{project.technologies.slice(0, 3).join(', ')}</dd>
         </div>
+        {project.forSale && (
+          <div className="label__row">
+            <dt>Status</dt>
+            <dd>
+              <span className="sale-tag">For sale</span> <span className="tnum">{project.forSale.price}</span>
+            </dd>
+          </div>
+        )}
       </dl>
     </div>
   );

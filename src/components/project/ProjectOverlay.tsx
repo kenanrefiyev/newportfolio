@@ -300,6 +300,14 @@ export function ProjectOverlay() {
                   </ul>
                 </dd>
               </div>
+              {p.forSale && (
+                <div>
+                  <dt>Status</dt>
+                  <dd>
+                    <span className="sale-tag">For sale</span> <span className="tnum">{p.forSale.price}</span>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>Live site</dt>
                 <dd>{hostOf(p.url)}</dd>
