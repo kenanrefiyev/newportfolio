@@ -1,11 +1,21 @@
 import { site } from '@/data/site';
 import { projects } from '@/data/projects';
+import { certificates } from '@/data/certificates';
 
 /** How many of the eleven projects use each technology — counted from the dataset, not typed in. */
 function toolbox() {
   const counts = new Map<string, number>();
   for (const p of projects) for (const t of p.technologies) counts.set(t, (counts.get(t) ?? 0) + 1);
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
+}
+
+function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }
 
 /*
@@ -49,6 +59,39 @@ export function AboutSection() {
             <span className="about__name">{site.name}</span>
             <span className="about__role">{site.role}</span>
           </p>
+          {certificates.length > 0 && (
+            <section className="about__certs" aria-labelledby="certs-title">
+              <h3 id="certs-title" className="about__certs-title">
+                Certificates
+              </h3>
+              <ul className="about__certs-list">
+                {certificates.map((c) => (
+                  <li key={c.credentialId} className="cert">
+                    <a className="cert__link" href={c.file} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        className="cert__preview"
+                        src={c.preview}
+                        width={1287}
+                        height={910}
+                        alt={`${c.title} certificate from ${c.issuer}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="cert__body">
+                        <span className="cert__title">{c.title}</span>
+                        <span className="cert__meta">
+                          {c.issuer} · <time dateTime={c.date}>{formatDate(c.date)}</time>
+                        </span>
+                        <span className="cert__meta tnum">ID {c.credentialId}</span>
+                        <span className="cert__cta">View certificate (PDF) ↗</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
         <figure className="about__tools">
           <figcaption>Used across the {projects.length} projects</figcaption>
